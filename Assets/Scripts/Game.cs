@@ -136,6 +136,12 @@ public class Game : MonoSingleton<Game>
     {
         if (result == Level.LEVEL_RESULT.SUCCESS)
         {
+            // 检查是否已通关所有关卡
+            if (this.currentLevelId >= LevelManager.Instance.levels.Count)
+            {
+                this.Status = GAME_STATE.GameOver;
+                return;
+            }
             this.currentLevelId++;
             //StartGame();
             this.LoadLevel();
@@ -157,13 +163,16 @@ public class Game : MonoSingleton<Game>
 
     public void Restart()
     {
+        this.currentLevelId = 1;
+        this.Player.ResetLife();
         InitPlayer();
+        UnitManager.Instance.Clear();
         this.Status = GAME_STATE.Ready;
         //this.pipelineManager.Init();
         this.Player.Init();
         //this.Score = 0;
         //this.hpBar.value = this.Player.HP;
-        
+
     }
 
     void InitPlayer()

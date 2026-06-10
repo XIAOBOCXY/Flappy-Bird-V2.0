@@ -13,6 +13,11 @@ public class LevelManager : MonoSingleton<LevelManager>
     {
         // print("Loading level " + levelId);
         // print(levels);
+        // 销毁旧关卡
+        if (this.level != null)
+        {
+            Destroy(this.level.gameObject);
+        }
         this.level = Instantiate(this.levels[levelId-1]);
         //this.level.unitManager = this.unitManager;
         //this.level.currentPlayer = this.currentPlayer;

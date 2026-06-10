@@ -34,7 +34,8 @@ public class UIManager : MonoSingleton<UIManager>
     {
         this.uiLevelName.text = name;
         this.uiLevelStartName.text = name;
-        
+
+        uiLevelStart.SetActive(false);
         uiLevelStart.SetActive(true);
     }
 	

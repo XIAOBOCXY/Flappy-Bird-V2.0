@@ -46,6 +46,13 @@ public class UnitManager : MonoSingleton<UnitManager>
     // }
     public void Clear()
     {
+        foreach (Enemy enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                Destroy(enemy.gameObject);
+            }
+        }
         this.enemies.Clear();
     }
 

@@ -117,19 +117,24 @@ public class Enemy : Unit
         // Debug.Log("OnTriggerEnter2D:" + other.gameObject.name + " " + gameObject.name + " " + Time.time);
         // if (other.gameObject.name == "ScoreArea")
         // {
-            
+
         // }
-        //else this.Die(); 
+        //else this.Die();
         Element bullet = other.gameObject.GetComponent<Element>();
         if (bullet != null)
         {
             Debug.Log("ENEMY:OnTriggerEnter2D:bullet:" + other.gameObject.name + " " + gameObject.name + " " + Time.time);
             if (bullet.side == SIDE.PLAYER)
             {
-                this.Die();
+                OnHitByPlayerBullet(bullet);
             }
         }
 
+    }
+
+    protected virtual void OnHitByPlayerBullet(Element bullet)
+    {
+        this.Die();
     }
 
     private void OnTriggerExit2D(Collider2D other)

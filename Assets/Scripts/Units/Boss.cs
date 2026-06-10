@@ -137,23 +137,21 @@ public class Boss : Enemy
         Debug.Log("Missiles launched!");
     }
 
-    void OnTriggerEnter2D(Collider2D other) {
+    protected override void OnHitByPlayerBullet(Element bullet)
+    {
         // Debug.Log("OnTriggerEnter2D:" + other.gameObject.name + " " + gameObject.name + " " + Time.time);
         // if (other.gameObject.name == "ScoreArea")
         // {
-            
-        // }
-        //else this.Die(); 
-        Element bullet = other.gameObject.GetComponent<Element>();
-        if(bullet == null)
-        {
-            return;
-        }
-        if(bullet.side == SIDE.PLAYER)
-        {
-            this.Damage(bullet.power);
-        }
 
+        // }
+        //else this.Die();
+        this.Damage(bullet.power);
+    }
+
+    public override void Die()
+    {
+        StopAllCoroutines();
+        base.Die();
     }
 
 }

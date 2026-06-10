@@ -6,7 +6,8 @@ using UnityEngine.Events;
 
 public class Unit : MonoBehaviour
 {
-    public int life =3;
+    public int life = 3;
+    private int initialLife;
     public SIDE side;
     public Rigidbody2D rigidbodyBird;
     public Animator ani;
@@ -33,6 +34,7 @@ public class Unit : MonoBehaviour
         //this.ani = this.GetComponent<Animator>();
         this.Idle();
         initPos = this.transform.position;
+        this.initialLife = this.life;
         this.Init();
         onStart();
     }
@@ -48,6 +50,11 @@ public class Unit : MonoBehaviour
         this.Idle();
         this.death = false;
         this.HP =  this.maxHP;
+    }
+
+    public void ResetLife()
+    {
+        this.life = this.initialLife;
     }
 
      float fireTimer = 0;

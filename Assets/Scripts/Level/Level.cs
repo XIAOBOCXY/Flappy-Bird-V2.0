@@ -42,6 +42,7 @@ public class Level : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        this.levelStartTime = Time.realtimeSinceStartup;
         StartCoroutine(RunLevel());
         // for (int i = 0; i < Rules.Count; i++)
         // {
