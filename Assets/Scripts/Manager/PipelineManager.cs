@@ -31,7 +31,7 @@ public class PipelineManager : MonoBehaviour
 
     public void StartRun()
     {
-        coroutine = StartCoroutine(GeneratePipelines());
+        //coroutine = StartCoroutine(GeneratePipelines());
     }
 
     public void Stop()

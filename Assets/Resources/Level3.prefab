@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2061581996017993967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8101904375625204633}
+  - component: {fileID: 5955659097851350643}
+  m_Layer: 0
+  m_Name: Level3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8101904375625204633
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061581996017993967}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.7911048, y: 1.882841, z: -0.020688748}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5955659097851350643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2061581996017993967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2610303e8afbf62449479a10ab593d30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  LevelID: 3
+  Name: Third Blood
+  Boss: {fileID: 3175745077168366179, guid: 2b598c4c14da96b4194954a9b42fdfdb, type: 3}
+  Rules:
+  - {fileID: 6111425407177263507, guid: f733a598b42613241bc6964b242650b4, type: 3}
+  - {fileID: 6111425407177263507, guid: 180e0658282ee9d4ebefdb711b54fc9a, type: 3}
+  - {fileID: 6111425407177263507, guid: eca327eab86e03442806ffa33ffd10c6, type: 3}
+  bossTime: 60
+  result: 0
