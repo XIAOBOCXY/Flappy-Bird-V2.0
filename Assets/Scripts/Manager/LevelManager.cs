@@ -13,8 +13,8 @@ public class LevelManager : MonoSingleton<LevelManager>
     {
         // print("Loading level " + levelId);
         // print(levels);
-        // 销毁旧关卡
-        if (this.level != null)
+        // 销毁旧关卡（只能销毁场景实例，不能销毁 Prefab 资产）
+        if (this.level != null && this.level.gameObject.scene.IsValid())
         {
             Destroy(this.level.gameObject);
         }

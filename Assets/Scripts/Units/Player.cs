@@ -67,16 +67,50 @@ public class Player : Unit
         //     rigidbodyBird.AddForce(new Vector2(0, Force),ForceMode2D.Force);
         // }
 
-        // fireTimer += Time.deltaTime;    
+        // fireTimer += Time.deltaTime;
         Vector2 pos = this.transform.position;
+
+#if UNITY_EDITOR
+        // 编辑器中始终用键盘
         pos.x += Input.GetAxis("Horizontal") * speed * Time.deltaTime;
         pos.y += Input.GetAxis("Vertical") * speed * Time.deltaTime;
-        this.transform.position = pos;
 
         if (Input.GetButton("Fire1"))
         {
             this.Fire();
         }
+#elif UNITY_ANDROID || UNITY_IOS
+        // 手机端：使用虚拟摇杆
+        if (MobileJoystick.Instance != null)
+        {
+            Vector2 joystickDir = MobileJoystick.Instance.Direction;
+            pos.x += joystickDir.x * speed * Time.deltaTime;
+            pos.y += joystickDir.y * speed * Time.deltaTime;
+        }
+
+        if (MobileFireButton.Instance != null && MobileFireButton.Instance.IsPressed)
+        {
+            this.Fire();
+        }
+#else
+        // PC端：使用键盘
+        pos.x += Input.GetAxis("Horizontal") * speed * Time.deltaTime;
+        pos.y += Input.GetAxis("Vertical") * speed * Time.deltaTime;
+
+        if (Input.GetButton("Fire1"))
+        {
+            this.Fire();
+        }
+#endif
+
+        // 限制小鸟不能移动出屏幕
+        Vector3 screenMin = Camera.main.ScreenToWorldPoint(new Vector3(0, 0, 0));
+        Vector3 screenMax = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, 0));
+        float padding = 0.5f;
+        pos.x = Mathf.Clamp(pos.x, screenMin.x + padding, screenMax.x - padding);
+        pos.y = Mathf.Clamp(pos.y, screenMin.y + padding, screenMax.y - padding);
+
+        this.transform.position = pos;
 
     }
     public void ReBirth()
